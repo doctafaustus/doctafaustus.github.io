@@ -117,22 +117,22 @@
   <script>
     const VIDEOS = {
       shorts: [
-        { id: "bcMGSm7bcEc", title: "This Whole Dinner Cost $9.96", tag: "Short · cooking", thumb: "oar3" },
-        { id: "1B5YPf3SWIA", title: "Crushed Crackers Make Better Chicken Tenders", tag: "Short · cooking", thumb: "oar1" },
-        { ig: "Dg76GySthNb", title: "Lil Gnome: From Paint to Animation", tag: "Reel · art + animation", img: "img/lil-gnome.jpg" },
-        { id: "gE-fqYbtGF8", title: "Kitty Kush Catnip Commercial", tag: "Animation · ad", thumb: "oar2" }
+        { id: "bcMGSm7bcEc", title: "This Whole Dinner Cost $9.96", dur: "0:58", kind: "Cooking short", thumb: "oar3" },
+        { id: "1B5YPf3SWIA", title: "Crushed Crackers Make Better Chicken Tenders", dur: "0:39", kind: "Cooking short", thumb: "oar1" },
+        { ig: "Dg76GySthNb", title: "Lil Gnome: From Paint to Animation", dur: "0:37", kind: "Painting + animation", img: "img/lil-gnome.jpg" },
+        { id: "gE-fqYbtGF8", title: "Kitty Kush Catnip Commercial", dur: "0:26", kind: "Animated ad", thumb: "oar2" }
       ],
       youtube: [
-        { id: "dWgq7Pd18xQ", title: "Crushed Crackers Make Better Chicken Tenders", tag: "4:23 · recipe" },
-        { id: "cPJaink77qA", title: "$2.49 a Plate: Crispy Cranberry Chicken", tag: "5:22 · budget recipe" },
-        { id: "UgWlEV__8Cc", title: "Balsamic Figs with Blue Cheese", tag: "2:18 · appetizer" },
-        { id: "Q92JOWRWVks", title: "10-Minute Crispy Fried Eggs (Jamie Oliver Recipe)", tag: "7:47 · recipe" }
+        { id: "dWgq7Pd18xQ", title: "Crushed Crackers Make Better Chicken Tenders", dur: "4:23", kind: "Recipe" },
+        { id: "cPJaink77qA", title: "$2.49 a Plate: Crispy Cranberry Chicken", dur: "5:22", kind: "Budget recipe" },
+        { id: "UgWlEV__8Cc", title: "Balsamic Figs with Blue Cheese", dur: "2:18", kind: "Appetizer" },
+        { id: "Q92JOWRWVks", title: "10-Minute Crispy Fried Eggs (Jamie Oliver Recipe)", dur: "7:47", kind: "Recipe" }
       ],
       films: [
-        { id: "3qDa7a0Bi7s", title: "The Attic (Short Film)", tag: "5:00 · short film" },
-        { id: "L1YmqrQOfhg", title: "Horsewarming Party 🐴", tag: "2:02 · comedy" },
-        { id: "IC_JSpu0d5Y", title: "The Joy of Homebrewing", tag: "10:40 · comedy" },
-        { id: "7SQgGxLr5z0", title: "HTML <dialog> in 60 Seconds", tag: "1:00 · tech explainer", thumb: "sddefault" }
+        { id: "3qDa7a0Bi7s", title: "The Attic (Short Film)", dur: "5:00", kind: "Short film" },
+        { id: "L1YmqrQOfhg", title: "Horsewarming Party 🐴", dur: "2:02", kind: "Comedy sketch" },
+        { id: "IC_JSpu0d5Y", title: "The Joy of Homebrewing", dur: "10:40", kind: "Comedy sketch" },
+        { id: "7SQgGxLr5z0", title: "HTML <dialog> in 60 Seconds", dur: "1:00", kind: "Tech explainer", thumb: "sddefault" }
       ]
     };
 
@@ -145,14 +145,16 @@
           ${v.ig ? `<a class="player${vertical ? " vertical" : ""}" href="https://www.instagram.com/p/${v.ig}/" target="_blank" rel="noopener" aria-label="Watch ${esc(v.title)} on Instagram">
             <img src="${v.img}" alt="" loading="lazy">
             <span class="play" aria-hidden="true"></span>
+            <span class="dur">${v.dur}</span>
             <span class="badge">Instagram ↗</span>
           </a>` : `<button class="player${vertical ? " vertical" : ""}" data-id="${v.id}" aria-label="Play ${esc(v.title)}">
             <img src="https://i.ytimg.com/vi/${v.id}/${v.thumb || "hqdefault"}.jpg" alt="" loading="lazy">
             <span class="play" aria-hidden="true"></span>
+            <span class="dur">${v.dur}</span>
           </button>`}
           <div class="card-body">
             <h3>${esc(v.title)}</h3>
-            <span class="chip">${esc(v.tag)}</span>
+            <p class="kind">${esc(v.kind)}</p>
           </div>
         </article>`).join("");
     });

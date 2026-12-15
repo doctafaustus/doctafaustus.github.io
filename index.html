@@ -111,7 +111,7 @@
   </main>
 
   <footer class="site-footer">
-    © 2026 Bill Coloe · Fat Cattitude LLC
+    © <span class="js-year">2026</span> Fat Cattitude LLC
   </footer>
 
   <script>
@@ -184,6 +184,7 @@
       catch { b.textContent = addr; }
       setTimeout(() => b.textContent = "Copy email", 2000);
     }));
+    document.querySelectorAll(".js-year").forEach(el => el.textContent = new Date().getFullYear());
   </script>
 </body>
 </html>

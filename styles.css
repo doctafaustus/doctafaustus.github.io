@@ -190,3 +190,7 @@ ol.steps > li::before {
 @media (max-width: 480px) {
   .grid.tall { grid-template-columns: 1fr; max-width: 300px; }
 }
+
+/* Contact email row */
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.email-text { font-family: var(--font-mono); font-size: 15px; color: var(--text); margin-right: 8px; }

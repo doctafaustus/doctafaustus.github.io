@@ -103,7 +103,11 @@
         <h2>Need an editor?</h2>
         <p>Tell me what you're making and how often you post. I'll get back to you quickly with a rate and a sample edit.</p>
       </div>
-      <a class="btn btn-primary js-mail" href="#contact">Email me</a>
+      <div class="contact-actions">
+        <span class="email-text js-mail-text" aria-live="polite"></span>
+        <button class="btn js-copy" type="button">Copy email</button>
+        <a class="btn btn-primary js-mail" href="#contact">Email me</a>
+      </div>
     </div>
   </main>
 
@@ -169,12 +173,17 @@
       btn.replaceWith(frame);
     });
 
-    // Email is assembled only when clicked, so it never appears in the page source for spam bots.
-    document.querySelectorAll(".js-mail").forEach(a => a.addEventListener("click", e => {
-      e.preventDefault();
-      const parts = ["eoloc", "w"].map(x => [...x].reverse().join("")).reverse();
-      const addr = parts.join("") + String.fromCharCode(64) + ["gmail", "com"].join(".");
-      location.href = "mai" + "lto:" + addr + "?subject=" + encodeURIComponent("Video editing");
+    // The email is built by script after the page loads, so it never appears in the page source for spam bots.
+    const addr = ["eoloc", "w"].map(x => [...x].reverse().join("")).reverse().join("")
+      + String.fromCharCode(64) + ["gmail", "com"].join(".");
+    document.querySelectorAll(".js-mail-text").forEach(el => el.textContent = addr);
+    document.querySelectorAll(".js-mail").forEach(a => {
+      a.href = "mai" + "lto:" + addr + "?subject=" + encodeURIComponent("Video editing");
+    });
+    document.querySelectorAll(".js-copy").forEach(b => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(addr); b.textContent = "Copied!"; }
+      catch { b.textContent = addr; }
+      setTimeout(() => b.textContent = "Copy email", 2000);
     }));
   </script>
 </body>

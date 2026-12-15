@@ -3,9 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello World</title>
+  <title>Bill | Video Editor: Shorts, YouTube &amp; Short Film</title>
+  <meta name="description" content="Video editing portfolio: short-form vertical edits, cooking YouTube videos, comedy shorts and animation.">
+  <meta property="og:title" content="Bill | Video Editor">
+  <meta property="og:description" content="Short-form, YouTube and short film editing portfolio.">
+  <meta property="og:image" content="https://doctafaustus.github.io/img/bill.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Hello World</h1>
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">🎬</span> Bill <span class="brand-sub">Video Editor</span></a>
+    <nav class="header-tabs" aria-label="Sections">
+      <a href="#shorts">Shorts</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#films">Short films</a>
+      <a href="#services">What I edit</a>
+      <a href="#process">How I work</a>
+    </nav>
+    <div class="header-right"><a href="#contact">Hire me</a></div>
+  </header>
+
+  <main class="page" id="top">
+    <div class="hero-split">
+      <div>
+        <h1>Edits that keep people watching</h1>
+        <p class="lede">I'm Bill, a video editor who also makes his own content. I cut vertical shorts, cooking and how-to YouTube videos, comedy sketches, short films and animated ads, with tight pacing, clean captions and hooks that land in the first second.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shorts">Watch my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="img/bill.jpg" width="640" height="640" alt="Bill, smiling, wearing a backwards cap and an apron">
+      </figure>
+    </div>
+
+    <div class="glance">
+      <div><div class="k">Short-form</div><div class="v">Shorts, Reels, TikTok</div></div>
+      <div><div class="k">Long-form</div><div class="v">YouTube videos</div></div>
+      <div><div class="k">Story</div><div class="v">Short films &amp; sketches</div></div>
+      <div><div class="k">Motion</div><div class="v">Animated ads</div></div>
+    </div>
+
+    <section id="shorts">
+      <h2>Short-form</h2>
+      <p class="section-lede">Vertical edits built for the scroll: a hook up front, fast pacing and on-screen captions.</p>
+      <div class="grid tall" data-videos="shorts"></div>
+    </section>
+
+    <section id="youtube">
+      <h2>Cooking YouTube</h2>
+      <p class="section-lede">Full recipe videos from my channel, Bill's Chill Kitchen. I shot, edited and packaged every one.</p>
+      <div class="grid two" data-videos="youtube"></div>
+    </section>
+
+    <section id="films">
+      <h2>Short films &amp; comedy</h2>
+      <p class="section-lede">Narrative and comedic edits, where timing does the heavy lifting.</p>
+      <div class="grid wide" data-videos="films"></div>
+    </section>
+
+    <section id="services">
+      <h2>What I edit</h2>
+      <p class="section-lede">Send me raw footage and a reference or two. I'll handle the rest.</p>
+      <div class="services">
+        <div class="service">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>Shorts, Reels &amp; TikToks</h3>
+          <ul><li>Clips cut from long videos and podcasts</li><li>Hooks, captions, sound design</li><li>Batches for steady posting</li></ul>
+        </div>
+        <div class="service">
+          <div class="icon" aria-hidden="true">▶️</div>
+          <h3>YouTube videos</h3>
+          <ul><li>Cooking, how-to and talking head</li><li>B-roll, music, graphics</li><li>Pacing for audience retention</li></ul>
+        </div>
+        <div class="service">
+          <div class="icon" aria-hidden="true">🎞️</div>
+          <h3>Story &amp; brand pieces</h3>
+          <ul><li>Short films and comedy sketches</li><li>Animated product ads</li><li>Trailers and promos</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>How I work</h2>
+      <ol class="steps">
+        <li><strong>Send footage and references.</strong> Share a Drive or Dropbox folder, plus a couple of videos whose style you like.</li>
+        <li><strong>I cut a first version.</strong> You get a private link to review, with a clear delivery date agreed up front.</li>
+        <li><strong>You leave notes.</strong> Timestamped feedback, and I make the changes.</li>
+        <li><strong>Final delivery.</strong> Exported for each platform you post to, ready to upload.</li>
+      </ol>
+    </section>
+
+    <div class="cta" id="contact">
+      <div>
+        <h2>Need an editor?</h2>
+        <p>Tell me what you're making and how often you post. I'll get back to you quickly with a rate and a sample edit.</p>
+      </div>
+      <a class="btn btn-primary" href="https://www.youtube.com/@BillsChillKitchen" rel="noopener">Contact me</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Bill · <a href="https://www.youtube.com/@BillsChillKitchen" rel="noopener">Bill's Chill Kitchen on YouTube</a>
+  </footer>
+
+  <script>
+    const VIDEOS = {
+      shorts: [
+        { id: "bcMGSm7bcEc", title: "This Whole Dinner Cost $9.96", tag: "Short · cooking", thumb: "oar2" },
+        { id: "1B5YPf3SWIA", title: "Crushed Crackers Make Better Chicken Tenders", tag: "Short · cooking", thumb: "oar2" },
+        { id: "gE-fqYbtGF8", title: "Kitty Kush Catnip Commercial", tag: "Animation · ad", thumb: "oar2" }
+      ],
+      youtube: [
+        { id: "dWgq7Pd18xQ", title: "Crushed Crackers Make Better Chicken Tenders", tag: "4:23 · recipe" },
+        { id: "cPJaink77qA", title: "$2.49 a Plate: Crispy Cranberry Chicken", tag: "5:22 · budget recipe" },
+        { id: "UgWlEV__8Cc", title: "Balsamic Figs with Blue Cheese", tag: "2:18 · appetizer" },
+        { id: "Q92JOWRWVks", title: "10-Minute Crispy Fried Eggs (Jamie Oliver Recipe)", tag: "7:47 · recipe" }
+      ],
+      films: [
+        { id: "3qDa7a0Bi7s", title: "The Attic (Short Film)", tag: "Short film" },
+        { id: "L1YmqrQOfhg", title: "Horsewarming Party 🐴", tag: "Comedy" },
+        { id: "IC_JSpu0d5Y", title: "The Joy of Homebrewing", tag: "Comedy" }
+      ]
+    };
+
+    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    document.querySelectorAll("[data-videos]").forEach(grid => {
+      const vertical = grid.classList.contains("tall");
+      grid.innerHTML = VIDEOS[grid.dataset.videos].map(v => `
+        <article class="card">
+          <button class="player${vertical ? " vertical" : ""}" data-id="${v.id}" aria-label="Play ${esc(v.title)}">
+            <img src="https://i.ytimg.com/vi/${v.id}/${v.thumb || "hqdefault"}.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+          <div class="card-body">
+            <h3>${esc(v.title)}</h3>
+            <span class="chip">${esc(v.tag)}</span>
+          </div>
+        </article>`).join("");
+    });
+
+    // Swap a thumbnail for the YouTube player only when clicked, so the page loads fast.
+    document.addEventListener("click", e => {
+      const btn = e.target.closest(".player");
+      if (!btn) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = btn.getAttribute("aria-label").replace(/^Play /, "");
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      const frame = document.createElement("div");
+      frame.className = btn.className;
+      frame.style.cursor = "default";
+      frame.append(iframe);
+      btn.replaceWith(frame);
+    });
+  </script>
 </body>
 </html>

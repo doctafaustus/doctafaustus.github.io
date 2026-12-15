@@ -103,7 +103,7 @@
         <h2>Need an editor?</h2>
         <p>Tell me what you're making and how often you post. I'll get back to you quickly with a rate and a sample edit.</p>
       </div>
-      <a class="btn btn-primary" href="https://www.youtube.com/@BillsChillKitchen" rel="noopener">Contact me</a>
+      <a class="btn btn-primary js-mail" href="#contact">Email me</a>
     </div>
   </main>
 
@@ -116,7 +116,8 @@
       shorts: [
         { id: "bcMGSm7bcEc", title: "This Whole Dinner Cost $9.96", tag: "Short · cooking", thumb: "oar2" },
         { id: "1B5YPf3SWIA", title: "Crushed Crackers Make Better Chicken Tenders", tag: "Short · cooking", thumb: "oar2" },
-        { id: "gE-fqYbtGF8", title: "Kitty Kush Catnip Commercial", tag: "Animation · ad", thumb: "oar2" }
+        { id: "gE-fqYbtGF8", title: "Kitty Kush Catnip Commercial", tag: "Animation · ad", thumb: "oar2" },
+        { ig: "Dg76GySthNb", title: "Lil Gnome: From Paint to Animation", tag: "Reel · art + animation", img: "img/lil-gnome.jpg" }
       ],
       youtube: [
         { id: "dWgq7Pd18xQ", title: "Crushed Crackers Make Better Chicken Tenders", tag: "4:23 · recipe" },
@@ -137,10 +138,14 @@
       const vertical = grid.classList.contains("tall");
       grid.innerHTML = VIDEOS[grid.dataset.videos].map(v => `
         <article class="card">
-          <button class="player${vertical ? " vertical" : ""}" data-id="${v.id}" aria-label="Play ${esc(v.title)}">
+          ${v.ig ? `<a class="player${vertical ? " vertical" : ""}" href="https://www.instagram.com/p/${v.ig}/" target="_blank" rel="noopener" aria-label="Watch ${esc(v.title)} on Instagram">
+            <img src="${v.img}" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <span class="badge">Instagram ↗</span>
+          </a>` : `<button class="player${vertical ? " vertical" : ""}" data-id="${v.id}" aria-label="Play ${esc(v.title)}">
             <img src="https://i.ytimg.com/vi/${v.id}/${v.thumb || "hqdefault"}.jpg" alt="" loading="lazy">
             <span class="play" aria-hidden="true"></span>
-          </button>
+          </button>`}
           <div class="card-body">
             <h3>${esc(v.title)}</h3>
             <span class="chip">${esc(v.tag)}</span>
@@ -150,7 +155,7 @@
 
     // Swap a thumbnail for the YouTube player only when clicked, so the page loads fast.
     document.addEventListener("click", e => {
-      const btn = e.target.closest(".player");
+      const btn = e.target.closest("button.player");
       if (!btn) return;
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0&playsinline=1`;
@@ -163,6 +168,14 @@
       frame.append(iframe);
       btn.replaceWith(frame);
     });
+
+    // Email is assembled only when clicked, so it never appears in the page source for spam bots.
+    document.querySelectorAll(".js-mail").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      const parts = ["eoloc", "w"].map(x => [...x].reverse().join("")).reverse();
+      const addr = parts.join("") + String.fromCharCode(64) + ["gmail", "com"].join(".");
+      location.href = "mai" + "lto:" + addr + "?subject=" + encodeURIComponent("Video editing");
+    }));
   </script>
 </body>
 </html>

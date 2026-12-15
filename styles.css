@@ -143,7 +143,7 @@ h3 { font-size: 18px; line-height: 1.4; margin: 0 0 4px; font-weight: 500; }
 /* What I edit */
 .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 0; }
 .service { border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
-.service .icon { display: block; width: 48px; height: 48px; margin-bottom: 12px; }
+.service .icon { display: block; width: auto; height: 48px; margin-bottom: 12px; }
 .service ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--text-muted); }
 
 /* Steps */

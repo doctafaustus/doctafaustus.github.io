@@ -104,7 +104,6 @@
         <p>Tell me what you're making and how often you post. I'll get back to you quickly with a rate and a sample edit.</p>
       </div>
       <div class="contact-actions">
-        <span class="email-text js-mail-text" aria-live="polite"></span>
         <button class="btn js-copy" type="button">Copy email</button>
         <a class="btn btn-primary js-mail" href="#contact">Email me</a>
       </div>
@@ -177,7 +176,6 @@
     // The email is built by script after the page loads, so it never appears in the page source for spam bots.
     const addr = ["eoloc", "w"].map(x => [...x].reverse().join("")).reverse().join("")
       + String.fromCharCode(64) + ["gmail", "com"].join(".");
-    document.querySelectorAll(".js-mail-text").forEach(el => el.textContent = addr);
     document.querySelectorAll(".js-mail").forEach(a => {
       a.href = "mai" + "lto:" + addr + "?subject=" + encodeURIComponent("Video editing");
     });
